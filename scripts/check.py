@@ -70,6 +70,9 @@ for path, page in pages.items():
 
 feed = ET.parse(SITE / "feed.xml")
 assert len(feed.findall("{http://www.w3.org/2005/Atom}entry")) == min(20, len(posts))
+for link in feed.iter("{http://www.w3.org/2005/Atom}link"):
+    url = urlsplit(link.attrib["href"])
+    assert (url.scheme, url.netloc) == ("https", "blog.sne.moe"), link.attrib["href"]
 for path in SITE.rglob("*"):
     if path.is_file():
         assert "PRIVATE_DRAFT_SENTINEL" not in path.read_text(errors="ignore"), (

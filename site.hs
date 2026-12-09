@@ -200,5 +200,5 @@ feedConfig =
       feedDescription = "Asai's FP designed SSG blog page",
       feedAuthorName = "asai",
       feedAuthorEmail = "sugar@sne.moe",
-      feedRoot = "https://sne.moe"
+      feedRoot = "https://blog.sne.moe"
     }

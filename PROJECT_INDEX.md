@@ -1,6 +1,6 @@
 # Asai Blog
 
-`sne.moe` — Obsidian Markdown → Hakyll/Pandoc → Elm → Cloudflare Workers Static Assets.
+`blog.sne.moe` — Obsidian Markdown → Hakyll/Pandoc → Elm → Cloudflare Workers Static Assets.
 
 ## Run
 
@@ -49,7 +49,7 @@ After building, run `cf deploy _site --dry-run` to validate the Worker
 without credentials. For an approved upload, `just deploy` checks and builds first.
 `just deploy-built` uploads the existing `_site`.
 
-Switching `sne.moe` from Pages to the Worker requires separate deployment approval.
+Switching `blog.sne.moe` from Pages to the Worker requires separate deployment approval.
 See [AGENTS.md](AGENTS.md).
 
 Code: [AGPL-3.0](LICENSE). Original content: [CC BY-SA 4.0](content/LICENSE).
