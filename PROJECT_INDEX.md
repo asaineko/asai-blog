@@ -36,10 +36,11 @@ All attachments are public. Obsidian manages formatting in `content/.obsidian/`.
 ## Deploy
 
 GitHub Actions runs `just check` on pushes to `main` and manual runs on `main`.
-It then publishes `_site` to the `asai-blog` Worker and records the Git commit SHA
-in the Worker version message. Set the repository's Actions secrets
-`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The token needs Workers Scripts
-Write on the target account.
+After the checks pass, the job authenticates to Doppler with GitHub OIDC as
+`asai-blog-prd`. The deploy step uses `CLOUDFLARE_ACCOUNT_ID` and
+`CLOUDFLARE_API_TOKEN` from the `asai-blog` project's `prd` config. The token
+needs Workers Scripts Write on the target account. The job publishes `_site` to
+the `asai-blog` Worker and records the Git commit SHA in the Worker version message.
 
 The devenv shell provides the Cloudflare CLI as `cf`. After `pnpm install`,
 `cf --version` reports the version pinned by this project.
