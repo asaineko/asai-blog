@@ -12,6 +12,7 @@ test-results/
 .direnv/
 .elm-home/
 .cabal-home/
+.cloudflare/
 .wrangler/
 .git/
 .agents/

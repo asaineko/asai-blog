@@ -1,5 +1,9 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
+let
+  nodePkgs = inputs.node-nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  nodejs = nodePkgs.nodejs_24;
+in
 {
   env = pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
     LANG = "en_US.UTF-8";
@@ -8,25 +12,32 @@
     CHROMIUM_PATH = pkgs.lib.getExe pkgs.chromium;
     MINIFLARE_WORKERD_PATH = toString (
       pkgs.writeShellScript "asai-workerd" ''
-        workerd_path=$(${pkgs.nodejs_24}/bin/node -e '
-          const { createRequire } = require("node:module");
-          const fromWrangler = createRequire(require.resolve("wrangler/package.json"));
-          process.stdout.write(fromWrangler("workerd").default);
+        set -e
+        workerd_path=$(${nodejs}/bin/node --input-type=module -e '
+          import { createRequire } from "node:module";
+          const fromPlugin = createRequire(import.meta.resolve("@cloudflare/vite-plugin"));
+          const fromMiniflare = createRequire(fromPlugin.resolve("miniflare"));
+          process.stdout.write(fromMiniflare("workerd").default);
         ')
+        # workerd would otherwise re-exec /proc/self/exe, which points to the Nix loader.
+        export GLIBC_TUNABLES="''${GLIBC_TUNABLES:+$GLIBC_TUNABLES:}glibc.pthread.rseq=0"
         exec ${pkgs.stdenv.cc.bintools.dynamicLinker} \
           "$workerd_path" "$@"
       ''
     );
   };
 
-  packages = with pkgs; [
-    just
-    poppler-utils
-    yaml-language-server
-    package-version-server
-    vscode-css-languageserver
-    vscode-json-languageserver
-  ];
+  packages =
+    with pkgs;
+    [
+      just
+      poppler-utils
+      yaml-language-server
+      package-version-server
+      vscode-css-languageserver
+      vscode-json-languageserver
+    ]
+    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform nodePkgs.cf) nodePkgs.cf;
 
   languages = {
     elm = {
@@ -48,7 +59,7 @@
     };
     javascript = {
       enable = true;
-      package = pkgs.nodejs_24;
+      package = nodejs;
       corepack.enable = true;
     };
     python = {

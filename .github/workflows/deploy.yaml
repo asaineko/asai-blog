@@ -1,0 +1,35 @@
+name: Deploy to Cloudflare Workers
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-workers-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - name: Install devenv from the project lockfile
+        run: |
+          revision=$(jq -er '.nodes.nixpkgs.locked.rev' devenv.lock)
+          nix profile add "github:cachix/devenv-nixpkgs/${revision}#devenv"
+      - name: Install project dependencies
+        run: devenv shell pnpm install --frozen-lockfile
+      - name: Check and build the site
+        run: devenv shell just check
+      - name: Deploy the checked site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: devenv shell just deploy-built --message "$GITHUB_SHA"

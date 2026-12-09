@@ -49,16 +49,17 @@ test: check
 test-browser *args:
     pytest "$@"
 
-# Run the output locally with Cloudflare's Pages routing.
+# Serve the build locally with Cloudflare Workers asset routing.
 preview: build
-    pnpm exec wrangler pages dev _site
+    pnpm exec cf deploy _site --dry-run
+    pnpm exec cf dev -- preview --host 127.0.0.1 --port 8788 --strictPort
 
-# Publish to the Cloudflare Pages project configured in wrangler.jsonc.
+# Check the site and publish it to the Worker in cloudflare.config.ts.
 [positional-arguments]
 deploy *args: check
     just deploy-built "$@"
 
-# Upload an existing build after checks have passed, as in the Forgejo workflow.
+# Publish the checked build from _site.
 [positional-arguments]
 deploy-built *args:
-    pnpm exec wrangler pages deploy _site "$@"
+    pnpm exec cf deploy _site "$@"

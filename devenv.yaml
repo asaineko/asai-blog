@@ -1,4 +1,6 @@
 inputs:
+  node-nixpkgs:
+    url: github:NixOS/nixpkgs/nixos-26.11
   git-hooks:
     url: github:cachix/git-hooks.nix
     inputs:

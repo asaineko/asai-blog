@@ -34,6 +34,7 @@ content/.obsidian/*
 !content/.obsidian/themes/
 !content/.obsidian/snippets/
 content/.trash/
+.cloudflare/
 .wrangler/
 .ruff_cache/
 __pycache__/

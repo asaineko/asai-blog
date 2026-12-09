@@ -30,9 +30,9 @@ esac
 
 pnpm exec prettier "$prettier_mode" \
   '.prettierrc.json' \
-  '*.{md,json,jsonc,yaml}' \
+  '*.{md,json,jsonc,yaml,ts,mts}' \
   '!pnpm-lock.yaml' \
-  '.forgejo/workflows/*.yaml' \
+  '.github/workflows/*.yaml' \
   '.zed/*.json' \
   'content/**/*.{md,json,svg}' \
   'frontend/elm.json' \

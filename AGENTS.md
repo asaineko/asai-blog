@@ -45,6 +45,6 @@ After approval: split independent changes, review `git diff --cached`, and use
 Scopes: `hakyll`, `elm`, `styles`, `content`, `tests`, `tooling`, `pages`, `docs`, `agents`.
 Keep note, Obsidian, and code changes separate. Never add `Co-authored-by:`.
 
-Push/deploy approval is separate. Forgejo deploys pushes/manual runs on `main`.
-`just deploy`, `just deploy-built`, Wrangler uploads, and production settings
+Push/deploy approval is separate. GitHub Actions deploys pushes/manual runs on `main`.
+`just deploy`, `just deploy-built`, cf uploads, and production settings
 require explicit deployment approval.
